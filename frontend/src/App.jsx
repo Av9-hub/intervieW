@@ -1,20 +1,25 @@
 
-import { Show,SignInButton,SignOutButton,SignUpButton,UserButton,useUser } from '@clerk/react'
+import { SignInButton,SignOutButton,SignUpButton,UserButton,useUser } from '@clerk/clerk-react'
 import { Navigate, Route ,Routes} from 'react-router'
-import Home from '../src/Pages/Home'
+import HomePage from '../src/Pages/Home.jsx'
 import Help from '../src/Pages/Help'
 import About from './Pages/About'
+import ProblemPage from './Pages/ProblemPage.jsx'
+import DashboardPage from './Pages/Dashboardpage.jsx'
 import { Toaster } from 'react-hot-toast'
 
 function App() {
-  const {isSignedIn}=useUser();
+  const {isSignedIn,isLoaded}=useUser();
+  if(!isLoaded) return null;
   
   return (
     <>
     <Routes>
-      <Route path='/' element={<Home/>}/>
-      <Route path='/about' element={isSignedIn?<About/>:<Navigate to='/'/>}/>
-      <Route path='/help' element={<Help/>}/>
+      <Route path='/' element={!isSignedIn?<HomePage/>:<Navigate to={"/dashboard"}/> }/>
+
+      <Route path="/dashboard" element={isSignedIn ? <DashboardPage /> : <Navigate to={"/"} />} />
+
+      <Route path="/problems" element={isSignedIn ? <ProblemPage /> : <Navigate to={"/"} />} />
     {/* <h1 className='bg-amber-500 m-5 text-center'>HELLO ! </h1> */}
 
     </Routes>
