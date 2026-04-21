@@ -4,7 +4,7 @@ import { Navigate, Route ,Routes} from 'react-router'
 import HomePage from '../src/Pages/Home.jsx'
 import Help from '../src/Pages/Help'
 import About from './Pages/About'
-import ProblemPage from './Pages/ProblemPage.jsx'
+import ProblemsPage from './Pages/ProblemsPage.jsx'
 import DashboardPage from './Pages/Dashboardpage.jsx'
 import { Toaster } from 'react-hot-toast'
 
@@ -19,7 +19,8 @@ function App() {
 
       <Route path="/dashboard" element={isSignedIn ? <DashboardPage /> : <Navigate to={"/"} />} />
 
-      <Route path="/problems" element={isSignedIn ? <ProblemPage /> : <Navigate to={"/"} />} />
+      <Route path="/problems" element={isSignedIn ? <ProblemsPage /> : <Navigate to={"/"} />} />
+      <Route path="/problems/:id" element={isSignedIn? <ProblemPage/>: <Navigate to={"/"}/>}/>
     {/* <h1 className='bg-amber-500 m-5 text-center'>HELLO ! </h1> */}
 
     </Routes>
