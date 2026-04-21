@@ -57,6 +57,7 @@ export async function getActiveSessions(req,res){
     try{
     const session=await session.find({status:"active"})
     .populate("host","name imageUrl email clerkId")
+    .populate("participant", "name imageUrl email clerkId")
     .sort({createdAt:-1})
     .limit(20)
 
